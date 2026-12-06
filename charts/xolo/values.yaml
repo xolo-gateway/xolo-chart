@@ -87,9 +87,11 @@ extraEnvFrom: []
 #      name: xolo-extra
 
 plugins:
-  # Directory scanned for plugin binaries: every executable in it is started.
-  # The image ships the official plugins in /plugins. To add your own, copy
-  # them from an init container into a volume and point dir to it.
+  # Directories scanned for plugin binaries, separated by ':' since Xolo
+  # 0.103.0: every executable in them is started. The image ships the
+  # official plugins in /plugins, which win on a name clash. To add your
+  # own, copy them from an init container into a volume mounted at
+  # /plugins.d, and set dir to /plugins:/plugins.d.
   dir: /plugins
   # Cache of downloaded plugin data (pseudonymizer NER models, ...). An
   # emptyDir by default: each new replica downloads again, which delays its
